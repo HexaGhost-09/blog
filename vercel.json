@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.hexaghost-09.is-a.dev"
+        }
+      ],
+      "destination": "/store/"
+    }
+  ]
+}
