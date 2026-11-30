@@ -8,7 +8,7 @@ const isGitHubPagesBuild = process.env.PAGES_BUILD === 'true';
 
 export default defineConfig({
   site: isGitHubPagesBuild
-    ? 'https://hexaghost-09.pntr.dev'
+    ? 'https://hexaghost-09.is-a.dev'
     : 'https://blog666666666667777777777.vercel.app',
 
   // Both deployments use the domain root. "/blog" is a route, not the deployment base.
