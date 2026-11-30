@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+
+const apps = [
+  {
+    number: '01',
+    name: 'Wallora',
+    category: 'WALLPAPER DISCOVERY · MULTI-PLATFORM',
+    tagline: 'Your screen. Your style.',
+    description: 'Discover, save and personalize wallpapers. Explore curated categories, smart search, automatic tag collections and favorites.',
+    platforms: ['Android', 'iOS', 'Windows', 'Linux', 'macOS'],
+    accent: 'wallora',
+    icon: 'W',
+    website: 'https://wallora-web.netlify.app/',
+    download: 'https://github.com/HexaGhost-09/wallora-2/releases/latest',
+    source: 'https://github.com/HexaGhost-09/wallora-2',
+    status: 'Available',
+  },
+  {
+    number: '02',
+    name: 'Super Send',
+    category: 'PRIVATE FILE SHARING · ANDROID',
+    tagline: 'Move files. Not through the cloud.',
+    description: 'Fast, private peer-to-peer file sharing between nearby Android devices. Send files and installed apps, review incoming requests and track transfer progress — without accounts or internet.',
+    platforms: ['Android'],
+    accent: 'supersend',
+    icon: 'S',
+    website: '',
+    download: 'https://github.com/HexaGhost-09/super-send-beta/releases/latest',
+    source: 'https://github.com/HexaGhost-09/super-send-beta',
+    status: 'Beta',
+  },
+];
+---
+
+<Base title="App Store" description="Explore apps and tools built by HexaGhost — Wallora and Super Send.">
+  <section class="app-store">
+    <header class="store-hero">
+      <p class="store-eyebrow"><span></span> THE HEXAGHOST COLLECTION</p>
+      <h1>Small ideas.<br /><span>Useful software.</span></h1>
+      <p class="store-lead">A home for the apps I build. Explore each project, see supported platforms and get the latest release.</p>
+      <div class="store-meta"><span>02 PROJECTS</span><span>INDEPENDENTLY BUILT</span><span>OPEN SOURCE</span></div>
+    </header>
+
+    <div class="store-toolbar">
+      <div><p class="store-label">THE COLLECTION</p><h2>Apps & utilities</h2></div>
+      <span class="store-count">01 — 02</span>
+    </div>
+
+    <div class="store-grid">
+      {apps.map((app) => (
+        <article class:list={['store-card', 'store-card-' + app.accent]}>
+          <div class="store-card-top">
+            <div class="store-app-icon" aria-hidden="true">{app.icon}</div>
+            <span class:list={['store-status', app.status === 'Beta' ? 'is-beta' : '']}>{app.status}</span>
+          </div>
+          <p class="store-category">{app.category}</p>
+          <h3>{app.name}<span>.</span></h3>
+          <p class="store-tagline">{app.tagline}</p>
+          <p class="store-description">{app.description}</p>
+          <div class="store-platforms" aria-label="Supported platforms">
+            {app.platforms.map((platform) => <span>{platform}</span>)}
+          </div>
+          <div class="store-card-actions">
+            <a class="store-download" href={app.download} target="_blank" rel="noopener noreferrer">Download <span>↗</span></a>
+            {app.website && <a class="store-secondary" href={app.website} target="_blank" rel="noopener noreferrer">Website ↗</a>}
+            <a class="store-secondary" href={app.source} target="_blank" rel="noopener noreferrer">Source code ↗</a>
+          </div>
+          <span class="store-index">{app.number} / 02</span>
+        </article>
+      ))}
+    </div>
+
+    <section class="store-footer">
+      <p class="store-label">BUILT IN THE OPEN</p>
+      <h2>Made to be useful.<br /><span>Made to keep improving.</span></h2>
+      <p>Have feedback or found a bug? Visit the project repository and help shape what comes next.</p>
+      <a href="https://github.com/HexaGhost-09" target="_blank" rel="noopener noreferrer">Explore more on GitHub ↗</a>
+    </section>
+  </section>
+</Base>
